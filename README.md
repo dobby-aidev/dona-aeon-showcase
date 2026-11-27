@@ -265,10 +265,37 @@ Dona Æon is an active computational neuroscience and biomimetic intelligence re
 |:---:|:---:|:---|
 | **v5.0** | ✅ Delivered | 2,048 LIF SNN Core, Free Energy Principle, Two-Mass Glottal Model, Pedalboard DSP |
 | **v6.0** | ✅ Live | $O(1)$ Genomic Imprinting, Web-to-Spike Transducer, 3D Studio, Humanoid Rig, <450ms Latency |
-| **v6.1** | 🔬 Active Research | Biometric voice cloning: integrating user voice frequency signatures into synaptic resonance space |
-| **v6.2** | 🔬 Active Research | Live NREM/REM sleep consolidation visualizer showing synaptic weight fluctuation graphs |
+| **v6.1** | ✅ Delivered | **65K–1M Sparse CSR Cortex**, **104K TR/EN Zstd Lexicon**, **FastCDC+Zstd Lossless Memory Vault**, **Serverless Browser Mode** |
+| **v6.2** | 🔬 Active Research | Rust (`PyO3` + `wasm32`) native core acceleration & live NREM/REM sleep consolidation visualizer |
 | **v6.3** | 📋 Planned | DVS event retina front-end integration for biological vision and spatial depth perception |
 | **v7.0** | 🌌 Long-term Vision | Full autonomous conscious flow state running natively on sub-watt neuromorphic silicon |
+
+---
+
+## ☁️ Cloudflare Pages Live Deployment Plan (Serverless v1.0)
+
+Dona Æon v1.0 runs **without a paid GPU/Python server** for public visitors: `web/serverless_aeon.js` executes a 65,536-neuron sparse LIF loop + `IndexedDB` lossless Memory Vault directly in the browser, while `functions/` handles lightweight edge config & quota.
+
+1. **Create Cloudflare KV Namespace (once):**
+   ```bash
+   npx wrangler kv namespace create AEON_KV
+   # Paste the returned id & preview_id into wrangler.toml
+   ```
+2. **Build Static 3D + Serverless Bundle (`dist/`):**
+   ```bash
+   npm run build
+   ```
+3. **Verify Edge Functions Locally:**
+   ```bash
+   npm run dev
+   # Opens http://127.0.0.1:8788
+   ```
+4. **Deploy Live to Cloudflare Pages:**
+   ```bash
+   npm run deploy
+   ```
+5. **(Optional) Connect Local Pro Brain (`262K–1M` neurons):**
+   Run `npm run brain` locally and expose it via Cloudflare Tunnel (`cloudflared tunnel --url http://127.0.0.1:7860`), then set `AEON_BRAIN_URL` in Cloudflare Pages Environment Variables.
 
 ---
 
@@ -290,6 +317,9 @@ Dona_Aeon/
 │   ├── episodic_memory_capsule.py # 3-Tier Episodic Memory Palace
 │   ├── neuromodulator_pool.py     # 5-Factor pool (DA, NE, 5-HT, ACh, OXT)
 │   ├── conductance_neuron.py      # AdEx conductance E/I balance network
+│   ├── sparse_snn_cortex.py       # 65K (Web) / 262K-1M (Local) Event-Driven CSR SNN
+│   ├── memory_vault.py            # FastCDC + Zstd + Lossless Multimodal Vault
+│   ├── bilingual_lexicon_engine.py# 104K+ TR/EN Zero-LLM Morphology & Utterance Engine
 │   ├── thalamic_relay.py          # Thalamic dual-channel TRN gating
 │   └── dona_physiology.py         # ATP / Lactate / metabolic homeostatic cycle
 ├── modules/
@@ -310,8 +340,9 @@ Dona_Aeon/
 │   ├── transducer_nodes.json      # Sealed topological knowledge graph
 │   └── vocal_models/              # Local acoustic neural models & timbre profiles
 └── web/
-    ├── index.html                 # 3D studio office HUD shell (v18.4)
-    ├── app.js                     # Three.js r128 3D engine & diegetic scene (v18.4)
+    ├── index.html                 # 3D studio office HUD shell (v18.8 + TR/EN + Vault)
+    ├── app.js                     # Three.js r128 3D engine & diegetic scene
+    ├── serverless_aeon.js         # 65K Sparse SNN + IndexedDB Serverless Browser Engine
     ├── style.css                  # Diegetic borderless HUD design system
     └── three.min.js               # Local Three.js r128 library
 ```
